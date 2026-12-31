@@ -1,6 +1,5 @@
-SELECT players.first_name, players.last_name
-FROM players
-JOIN salaries
-ON players.id = salaries.player_id
-ORDER BY salaries.salary DESC
-LIMIT 1;
+SELECT schools.name
+FROM schools
+JOIN districts
+ON schools.district_id = districts.id
+WHERE districts.name = 'Cambridge';

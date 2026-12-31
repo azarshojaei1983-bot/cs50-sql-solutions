@@ -1,15 +1,7 @@
-SELECT players.first_name,
-       players.last_name,
-       salaries.salary,
-       performances.HR,
-       salaries.year
-FROM players
-JOIN salaries
-ON players.id = salaries.player_id
-JOIN performances
-ON salaries.player_id = performances.player_id
-AND salaries.year = performances.year
-ORDER BY players.id ASC,
-         salaries.year DESC,
-         performances.HR DESC,
-         salaries.salary DESC;
+SELECT districts.name, expenditures.per_pupil_expenditure
+FROM districts
+JOIN expenditures
+ON districts.id = expenditures.district_id
+WHERE districts.type = 'Public School District'
+ORDER BY expenditures.per_pupil_expenditure DESC, districts.name ASC
+LIMIT 10;

@@ -1,31 +1,19 @@
-SELECT players.first_name, players.last_name
-FROM players
-JOIN salaries
-ON players.id = salaries.player_id
-JOIN performances
-ON salaries.player_id = performances.player_id
-AND salaries.year = performances.year
-WHERE salaries.year = 2001
-AND players.id IN (
-    SELECT performances.player_id
-    FROM performances
-    JOIN salaries
-    ON performances.player_id = salaries.player_id
-    AND performances.year = salaries.year
-    WHERE performances.year = 2001
-    AND performances.H > 0
-    ORDER BY 1.0 * salaries.salary / performances.H ASC
-    LIMIT 10
+SELECT districts.name,
+       expenditures.per_pupil_expenditure,
+       staff_evaluations.exemplary
+FROM districts
+JOIN expenditures
+ON districts.id = expenditures.district_id
+JOIN staff_evaluations
+ON districts.id = staff_evaluations.district_id
+WHERE districts.type = 'Public School District'
+AND expenditures.per_pupil_expenditure > (
+    SELECT AVG(per_pupil_expenditure)
+    FROM expenditures
 )
-AND players.id IN (
-    SELECT performances.player_id
-    FROM performances
-    JOIN salaries
-    ON performances.player_id = salaries.player_id
-    AND performances.year = salaries.year
-    WHERE performances.year = 2001
-    AND performances.RBI > 0
-    ORDER BY 1.0 * salaries.salary / performances.RBI ASC
-    LIMIT 10
+AND staff_evaluations.exemplary > (
+    SELECT AVG(exemplary)
+    FROM staff_evaluations
 )
-ORDER BY players.id ASC;
+ORDER BY staff_evaluations.exemplary DESC,
+         expenditures.per_pupil_expenditure DESC;

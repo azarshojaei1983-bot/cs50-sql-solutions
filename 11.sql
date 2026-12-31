@@ -1,15 +1,11 @@
-SELECT salaries.salary / performances.H AS "dollars per hit",
-       players.first_name,
-       players.last_name
-FROM players
-JOIN salaries
-ON players.id = salaries.player_id
-JOIN performances
-ON salaries.player_id = performances.player_id
-AND salaries.year = performances.year
-WHERE salaries.year = 2001
-AND performances.H > 0
-ORDER BY "dollars per hit" ASC,
-         players.first_name ASC,
-         players.last_name ASC
-LIMIT 10;
+SELECT schools.name,
+       expenditures.per_pupil_expenditure,
+       graduation_rates.graduated
+FROM schools
+JOIN districts
+ON schools.district_id = districts.id
+JOIN expenditures
+ON districts.id = expenditures.district_id
+JOIN graduation_rates
+ON schools.id = graduation_rates.school_id
+ORDER BY expenditures.per_pupil_expenditure DESC, schools.name ASC;

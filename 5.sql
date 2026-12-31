@@ -1,8 +1,6 @@
-SELECT DISTINCT teams.name
-FROM players
-JOIN performances
-ON players.id = performances.player_id
-JOIN teams
-ON performances.team_id = teams.id
-WHERE players.first_name = 'Satchel'
-AND players.last_name = 'Paige';
+SELECT city, COUNT(*) AS number_of_schools
+FROM schools
+WHERE type = 'Public School'
+GROUP BY city
+HAVING COUNT(*) <= 3
+ORDER BY number_of_schools DESC, city ASC;
