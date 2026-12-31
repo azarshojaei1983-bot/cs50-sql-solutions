@@ -1,53 +1,42 @@
-CREATE TABLE users (
+CREATE TABLE ingredients (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    price_per_unit REAL NOT NULL,
+    unit TEXT NOT NULL
+);
+
+CREATE TABLE donuts (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    gluten_free INTEGER NOT NULL CHECK (gluten_free IN (0, 1)),
+    price REAL NOT NULL
+);
+
+CREATE TABLE donut_ingredients (
+    donut_id INTEGER NOT NULL,
+    ingredient_id INTEGER NOT NULL,
+    PRIMARY KEY (donut_id, ingredient_id),
+    FOREIGN KEY (donut_id) REFERENCES donuts(id),
+    FOREIGN KEY (ingredient_id) REFERENCES ingredients(id)
+);
+
+CREATE TABLE customers (
     id INTEGER PRIMARY KEY,
     first_name TEXT NOT NULL,
-    last_name TEXT NOT NULL,
-    username TEXT NOT NULL UNIQUE,
-    password TEXT NOT NULL
+    last_name TEXT NOT NULL
 );
 
-CREATE TABLE schools (
+CREATE TABLE orders (
     id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL,
-    type TEXT NOT NULL,
-    location TEXT NOT NULL,
-    founded INTEGER NOT NULL
+    customer_id INTEGER NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers(id)
 );
 
-CREATE TABLE companies (
-    id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL,
-    industry TEXT NOT NULL,
-    location TEXT NOT NULL
-);
-
-CREATE TABLE connections (
-    user_id INTEGER NOT NULL,
-    connected_user_id INTEGER NOT NULL,
-    PRIMARY KEY (user_id, connected_user_id),
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (connected_user_id) REFERENCES users(id),
-    CHECK (user_id <> connected_user_id)
-);
-
-CREATE TABLE educations (
-    id INTEGER PRIMARY KEY,
-    user_id INTEGER NOT NULL,
-    school_id INTEGER NOT NULL,
-    degree TEXT NOT NULL,
-    start_date TEXT NOT NULL,
-    end_date TEXT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (school_id) REFERENCES schools(id)
-);
-
-CREATE TABLE employment (
-    id INTEGER PRIMARY KEY,
-    user_id INTEGER NOT NULL,
-    company_id INTEGER NOT NULL,
-    title TEXT NOT NULL,
-    start_date TEXT NOT NULL,
-    end_date TEXT,
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (company_id) REFERENCES companies(id)
+CREATE TABLE order_items (
+    order_id INTEGER NOT NULL,
+    donut_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    PRIMARY KEY (order_id, donut_id),
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (donut_id) REFERENCES donuts(id)
 );
