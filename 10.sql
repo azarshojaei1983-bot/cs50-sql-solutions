@@ -1,7 +1,4 @@
-SELECT districts.name, expenditures.per_pupil_expenditure
-FROM districts
-JOIN expenditures
-ON districts.id = expenditures.district_id
-WHERE districts.type = 'Public School District'
-ORDER BY expenditures.per_pupil_expenditure DESC, districts.name ASC
-LIMIT 10;
+SELECT first_name, last_name, height AS player_height
+FROM players
+WHERE height > 75
+ORDER BY height DESC;

@@ -1,5 +1,4 @@
-SELECT schools.name
-FROM schools
-JOIN districts
-ON schools.district_id = districts.id
-WHERE districts.name = 'Cambridge';
+SELECT COUNT(*)
+FROM players
+WHERE (bats = 'R' AND throws = 'L')
+OR (bats = 'L' AND throws = 'R');

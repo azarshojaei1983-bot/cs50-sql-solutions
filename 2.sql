@@ -1,3 +1,4 @@
-SELECT name
-FROM districts
-WHERE name LIKE '%(non-op)';
+SELECT bats
+FROM players
+WHERE first_name = 'Babe'
+AND last_name = 'Ruth';

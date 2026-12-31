@@ -1,6 +1,4 @@
-SELECT city, COUNT(*) AS number_of_schools
-FROM schools
-WHERE type = 'Public School'
-GROUP BY city
-ORDER BY number_of_schools DESC, city ASC
-LIMIT 10;
+SELECT first_name, last_name
+FROM players
+WHERE birth_country != 'USA'
+ORDER BY first_name ASC, last_name ASC;

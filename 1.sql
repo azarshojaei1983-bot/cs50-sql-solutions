@@ -1,3 +1,4 @@
-SELECT name, city
-FROM schools
-WHERE type = 'Public School';
+SELECT birth_city, birth_state, birth_country
+FROM players
+WHERE first_name = 'Jackie'
+AND last_name = 'Robinson';
