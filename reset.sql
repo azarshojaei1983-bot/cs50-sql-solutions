@@ -9,7 +9,7 @@ DROP TRIGGER IF EXISTS "log_user_updates";
 DROP TRIGGER IF EXISTS "log_user_deletes";
 DROP TRIGGER IF EXISTS "log_user_inserts";
 
--- Clean up unused space (more on this in Week 6!)
+-- Clean up unused space
 VACUUM;
 
 -- Create tables
