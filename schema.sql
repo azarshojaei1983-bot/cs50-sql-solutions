@@ -1,86 +1,63 @@
 
--- Represent students
-CREATE TABLE students (
-    id INTEGER PRIMARY KEY,
-    first_name TEXT NOT NULL,
-    last_name TEXT NOT NULL,
-    email TEXT NOT NULL UNIQUE,
-    enrollment_date NUMERIC NOT NULL
+-- Store users.
+CREATE TABLE `users` (
+    `id` INT UNSIGNED AUTO_INCREMENT,
+    `first_name` VARCHAR(50) NOT NULL,
+    `last_name` VARCHAR(50) NOT NULL,
+    `username` VARCHAR(50) NOT NULL UNIQUE,
+    `password` VARCHAR(128) NOT NULL,
+    PRIMARY KEY (`id`)
 );
 
--- Represent departments
-CREATE TABLE departments (
-    id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL UNIQUE
+-- Store schools.
+CREATE TABLE `schools` (
+    `id` INT UNSIGNED AUTO_INCREMENT,
+    `name` VARCHAR(100) NOT NULL,
+    `type` ENUM('Primary', 'Secondary', 'Higher Education') NOT NULL,
+    `location` VARCHAR(100) NOT NULL,
+    `year_founded` SMALLINT UNSIGNED NOT NULL,
+    PRIMARY KEY (`id`)
 );
 
--- Represent instructors
-CREATE TABLE instructors (
-    id INTEGER PRIMARY KEY,
-    first_name TEXT NOT NULL,
-    last_name TEXT NOT NULL,
-    email TEXT NOT NULL UNIQUE,
-    department_id INTEGER NOT NULL,
-    FOREIGN KEY (department_id) REFERENCES departments(id)
+-- Store companies.
+CREATE TABLE `companies` (
+    `id` INT UNSIGNED AUTO_INCREMENT,
+    `name` VARCHAR(100) NOT NULL,
+    `industry` ENUM('Technology', 'Education', 'Business') NOT NULL,
+    `location` VARCHAR(100) NOT NULL,
+    PRIMARY KEY (`id`)
 );
 
--- Represent courses
-CREATE TABLE courses (
-    id INTEGER PRIMARY KEY,
-    course_code TEXT NOT NULL UNIQUE,
-    title TEXT NOT NULL,
-    credits INTEGER NOT NULL CHECK (credits > 0),
-    department_id INTEGER NOT NULL,
-    FOREIGN KEY (department_id) REFERENCES departments(id)
+-- Store mutual connections between users.
+CREATE TABLE `connections` (
+    `user_id` INT UNSIGNED NOT NULL,
+    `connected_user_id` INT UNSIGNED NOT NULL,
+    PRIMARY KEY (`user_id`, `connected_user_id`),
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
+    FOREIGN KEY (`connected_user_id`) REFERENCES `users` (`id`),
+    CHECK (`user_id` < `connected_user_id`)
 );
 
--- Represent classrooms
-CREATE TABLE classrooms (
-    id INTEGER PRIMARY KEY,
-    building TEXT NOT NULL,
-    room_number TEXT NOT NULL,
-    UNIQUE (building, room_number)
+-- Store users' school affiliations.
+CREATE TABLE `school_connections` (
+    `user_id` INT UNSIGNED NOT NULL,
+    `school_id` INT UNSIGNED NOT NULL,
+    `start_date` DATE NOT NULL,
+    `end_date` DATE,
+    `degree` VARCHAR(50) NOT NULL,
+    PRIMARY KEY (`user_id`, `school_id`, `start_date`),
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
+    FOREIGN KEY (`school_id`) REFERENCES `schools` (`id`)
 );
 
--- Represent course sections
-CREATE TABLE sections (
-    id INTEGER PRIMARY KEY,
-    course_id INTEGER NOT NULL,
-    instructor_id INTEGER NOT NULL,
-    classroom_id INTEGER NOT NULL,
-    semester TEXT NOT NULL,
-    year INTEGER NOT NULL,
-    capacity INTEGER NOT NULL CHECK (capacity > 0),
-    FOREIGN KEY (course_id) REFERENCES courses(id),
-    FOREIGN KEY (instructor_id) REFERENCES instructors(id),
-    FOREIGN KEY (classroom_id) REFERENCES classrooms(id)
+-- Store users' company affiliations.
+CREATE TABLE `company_connections` (
+    `user_id` INT UNSIGNED NOT NULL,
+    `company_id` INT UNSIGNED NOT NULL,
+    `start_date` DATE NOT NULL,
+    `end_date` DATE,
+    `title` VARCHAR(100) NOT NULL,
+    PRIMARY KEY (`user_id`, `company_id`, `start_date`),
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
+    FOREIGN KEY (`company_id`) REFERENCES `companies` (`id`)
 );
-
--- Represent student enrollments
-CREATE TABLE enrollments (
-    id INTEGER PRIMARY KEY,
-    student_id INTEGER NOT NULL,
-    section_id INTEGER NOT NULL,
-    enrollment_date NUMERIC NOT NULL,
-    FOREIGN KEY (student_id) REFERENCES students(id),
-    FOREIGN KEY (section_id) REFERENCES sections(id),
-    UNIQUE (student_id, section_id)
-);
-
--- Create indexes for frequently searched columns
-CREATE INDEX enrollment_student_index ON enrollments(student_id);
-CREATE INDEX enrollment_section_index ON enrollments(section_id);
-
--- Create a view of student enrollments
-CREATE VIEW student_courses AS
-SELECT
-    students.first_name,
-    students.last_name,
-    courses.course_code,
-    courses.title,
-    sections.semester,
-    sections.year
-FROM enrollments
-JOIN students ON enrollments.student_id = students.id
-JOIN sections ON enrollments.section_id = sections.id
-JOIN courses ON sections.course_id = courses.id;
