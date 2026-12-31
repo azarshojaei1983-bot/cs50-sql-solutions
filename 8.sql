@@ -1,3 +1,8 @@
-SELECT COUNT(*)
-FROM episodes
-WHERE air_date BETWEEN '2018-01-01' AND '2023-12-31';
+SELECT salaries.salary
+FROM salaries
+JOIN performances
+ON salaries.player_id = performances.player_id
+AND salaries.year = performances.year
+WHERE performances.year = 2001
+ORDER BY performances.HR DESC
+LIMIT 1;

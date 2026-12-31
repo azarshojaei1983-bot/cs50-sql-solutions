@@ -1,4 +1,11 @@
-SELECT title
-FROM episodes
-WHERE season = 6
-AND air_date BETWEEN '2007-01-01' AND '2007-12-31';
+SELECT teams.name, SUM(performances.H) AS "total hits"
+FROM teams
+JOIN salaries
+ON teams.id = salaries.team_id
+JOIN performances
+ON salaries.player_id = performances.player_id
+AND salaries.year = performances.year
+WHERE performances.year = 2001
+GROUP BY teams.id
+ORDER BY "total hits" DESC
+LIMIT 5;
