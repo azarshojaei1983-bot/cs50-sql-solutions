@@ -1,4 +1,17 @@
-SELECT first_name, last_name
-FROM players
-WHERE bats = 'R'
-ORDER BY first_name ASC, last_name ASC;
+SELECT "friend_id"
+FROM "friends"
+WHERE "user_id" = (
+    SELECT "id"
+    FROM "users"
+    WHERE "username" = 'lovelytrust487'
+)
+
+INTERSECT
+
+SELECT "friend_id"
+FROM "friends"
+WHERE "user_id" = (
+    SELECT "id"
+    FROM "users"
+    WHERE "username" = 'exceptionalinspiration482'
+);
