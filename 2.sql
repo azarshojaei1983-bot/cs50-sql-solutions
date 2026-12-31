@@ -1,3 +1,4 @@
-SELECT "expires_timestamp"
-FROM "messages"
-WHERE "id" = 151;
+SELECT average_color
+FROM views
+WHERE artist = 'Hokusai'
+AND english_title LIKE '%river%';

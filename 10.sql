@@ -1,4 +1,5 @@
-SELECT first_name, last_name, height AS player_height
-FROM players
-WHERE height > 75
-ORDER BY height DESC;
+SELECT english_title AS title, entropy
+FROM views
+WHERE artist = 'Hokusai'
+ORDER BY entropy DESC
+LIMIT 5;
